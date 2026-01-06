@@ -1,0 +1,1 @@
+"""Character Studio Backend Application"""
