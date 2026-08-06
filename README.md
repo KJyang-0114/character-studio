@@ -1,42 +1,44 @@
 # Character Studio
 
-**為想把散亂對話整理成可分析資料的人，這個 FastAPI 原型偵測對話格式、拆出訊息與角色，再回傳結構化 JSON。**
+FastAPI 對話資料整理工具。偵測輸入格式、拆出訊息與角色，並回傳一致的 JSON 結構。
 
-> Backend prototype for normalizing plain text, LINE HTML, Discord exports, and JSON conversations into a consistent schema for later character-analysis experiments.
+![Character Studio pipeline](assets/pipeline.svg)
 
-![Character Studio pipeline](assets/architecture.png)
+## 主要功能
 
-## 目前做得到的事
+- 偵測純文字、LINE HTML、Discord timestamp 與 JSON。
+- 以 target name 區分 `target` 與 `user` 訊息。
+- 輸出 content、timestamp、sender、message count 與 target count。
+- 提供文字上傳、檔案上傳、格式列表與 health endpoint。
 
-- 格式偵測：純文字、LINE HTML、Discord timestamp、JSON。
-- 角色分類：以指定 target name 區分 `target` 與 `user`。
-- 結構化：輸出 content、timestamp、sender、message count 與 target count。
-- API：文字上傳、檔案上傳、支援格式與 health endpoint。
+## API
 
-## 核心程式
+| Method | Endpoint | 用途 |
+|---|---|---|
+| `GET` | `/health` | 服務狀態 |
+| `POST` | `/api/analyze/upload` | 上傳對話檔案 |
+| `POST` | `/api/analyze/upload/text` | 上傳文字內容 |
+| `GET` | `/api/analyze/formats` | 支援格式 |
 
-| 格式偵測 | 結構化 parser |
-|---|---|
-| ![Format detection](assets/detect-code.png) | ![Parser code](assets/parser-code.png) |
+## 實作重點
 
-## 技術決策，與我學到的事
+### 格式偵測
 
-1. **上傳不等於可分析。** 不同平台的 timestamp、sender 與換行規則不同，必須先偵測再解析。
-2. **Regex 只是 heuristic。** Discord 匯出格式變化會影響偵測，所以 API 保留 `format_hint` 與 validation error。
-3. **敏感對話需要資料邊界。** 原型尚未建立完整的刪除、去識別化與 consent 流程，不應上傳真實敏感對話。
-4. **Package import 也會影響啟動。** PR98 驗證時將 `app.models` 改為 lazy export，避免 parser 載入所有無關 model。
+JSON、LINE HTML 與 Discord export 各自有不同結構。Parser 先使用內容特徵判斷格式，也允許呼叫端提供 `format_hint`。
+
+### 統一資料模型
+
+各平台輸入先轉成共同 message schema，再計算訊息數、角色數量與基本統計，讓後續分析不用依賴原始格式。
+
+### Import 邊界
+
+`app.models` 使用 lazy export，避免 parser 啟動時載入目前流程不需要的 model。
 
 ## 驗證
 
 ![Local smoke test](assets/smoke-test.png)
 
-Smoke test 使用兩則 Discord timestamp sample，核對 format、message count、target count、`/health` 與 `/api/analyze/formats`。
-
-## 狀態與限制
-
-- **狀態：FastAPI 後端原型，尚未商業化。**
-- Repo 目前沒有 React frontend；舊 README 曾宣稱完整 Web UI、即時對話與一鍵 Discord 部署，已更正。
-- AI provider config 與 model schema 已建立，但角色品質、成本與安全還沒有完整 eval。
+Smoke test 會送入兩則 Discord timestamp sample，並檢查 format、message count、target count、`/health` 與 `/api/analyze/formats`。
 
 ## 執行
 
@@ -49,3 +51,10 @@ uvicorn main:app --reload --port 8000
 ```
 
 API docs：`http://localhost:8000/docs`
+
+## 限制
+
+- Discord 與 LINE 匯出格式改動時，需要更新偵測規則。
+- 目前只有 FastAPI backend。
+- 尚未加入完整的資料刪除、去識別化與 consent 流程。
+

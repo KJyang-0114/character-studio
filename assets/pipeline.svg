@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 620" role="img" aria-labelledby="title desc">
+  <title id="title">Character Studio parsing pipeline</title>
+  <desc id="desc">Conversation input is detected, parsed, normalized and returned by FastAPI.</desc>
+  <rect width="1800" height="620" rx="28" fill="#08111b"/>
+  <text x="90" y="100" fill="#ffad32" font-family="Inter, Noto Sans TC, sans-serif" font-size="26" letter-spacing="4">CHARACTER STUDIO / CONVERSATION PARSER</text>
+  <text x="90" y="175" fill="#f4f1ea" font-family="Inter, Noto Sans TC, sans-serif" font-size="54" font-weight="650">不同格式，統一資料結構</text>
+  <g font-family="Inter, Noto Sans TC, sans-serif">
+    <g transform="translate(90 245)"><rect width="280" height="190" rx="22" fill="#111d2b" stroke="#36506d"/><text x="34" y="55" fill="#51e1dc" font-size="22">01</text><text x="34" y="105" fill="#f4f1ea" font-size="34">Upload</text><text x="34" y="150" fill="#95a7bd" font-size="23">text / file</text></g>
+    <text x="393" y="355" fill="#ffad32" font-size="38">→</text>
+    <g transform="translate(445 245)"><rect width="280" height="190" rx="22" fill="#111d2b" stroke="#36506d"/><text x="34" y="55" fill="#51e1dc" font-size="22">02</text><text x="34" y="105" fill="#f4f1ea" font-size="34">Detect</text><text x="34" y="150" fill="#95a7bd" font-size="23">format / validation</text></g>
+    <text x="748" y="355" fill="#ffad32" font-size="38">→</text>
+    <g transform="translate(800 245)"><rect width="280" height="190" rx="22" fill="#111d2b" stroke="#36506d"/><text x="34" y="55" fill="#51e1dc" font-size="22">03</text><text x="34" y="105" fill="#f4f1ea" font-size="34">Parse</text><text x="34" y="150" fill="#95a7bd" font-size="23">sender / role / time</text></g>
+    <text x="1103" y="355" fill="#ffad32" font-size="38">→</text>
+    <g transform="translate(1155 245)"><rect width="280" height="190" rx="22" fill="#111d2b" stroke="#36506d"/><text x="34" y="55" fill="#51e1dc" font-size="22">04</text><text x="34" y="105" fill="#f4f1ea" font-size="34">Normalize</text><text x="34" y="150" fill="#95a7bd" font-size="23">shared message schema</text></g>
+    <text x="1458" y="355" fill="#ffad32" font-size="38">→</text>
+    <g transform="translate(1510 245)"><rect width="220" height="190" rx="22" fill="#111d2b" stroke="#36506d"/><text x="30" y="55" fill="#51e1dc" font-size="22">05</text><text x="30" y="105" fill="#f4f1ea" font-size="32">FastAPI</text><text x="30" y="150" fill="#95a7bd" font-size="22">JSON response</text></g>
+  </g>
+</svg>
+
